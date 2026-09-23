@@ -131,6 +131,37 @@ subroutine compute_earth_coord_ease(gridDesc,npts,fill,xpts,ypts,&
               endif
            enddo
         endif
+     elseif(gridDesc(9).eq.6) then !'M200 grid' (NISAR 200 m)
+        ! Use regional mode (gridDesc(11)=0): a global 200 m array is
+        ! 173520 x 73080 cells. Regional gridDesc: (2),(3) = granule
+        ! cols/rows, (4),(5) = lat/lon of the SOUTH-WEST pixel centre;
+        ! rows are counted from the south. Set gridDesc(10) = 360/173520
+        ! (used by get_fieldpos).
+        if(gridDesc(11).eq.1) then 
+           do n=1,npts
+              if(xpts(n).ge.xmin.and.xpts(n).le.xmax.and. & 
+                   ypts(n).ge.ymin.and.ypts(n).le.ymax) then
+                 !get the grid coordinate of the upper left corner of the domain
+                 !which is where EASE grid coordinates start 
+                 call easeV2_convert('M200',cornerlat1, cornerlon1,c0,r0)
+                 
+                 call easeV2_inverse('M200',(xpts(n)+c0)*1.0,&
+                      (ypts(n)+r0)*1.0,rlat(n),rlon(n))
+              endif
+           enddo
+        else
+           call map_set(PROJ_EASEV2,gridDesc(4),gridDesc(5),&
+                gridDesc(9),gridDesc(9),gridDesc(9),0.0,&
+                nint(gridDesc(2)),nint(gridDesc(3)),proj)
+           do n=1,npts
+              if(xpts(n).gt.0.and.ypts(n).gt.0) then
+                 call ij_to_latlon(proj, xpts(n),ypts(n),rlat(n), rlon(n))
+              else
+                 rlat(n) = -9999.0
+                 rlon(n) = -9999.0
+              endif
+           enddo
+        endif
      endif
   else
      iret=-1

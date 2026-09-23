@@ -287,6 +287,14 @@ contains
           r0 = (cols-1)/2.0
           s0 = (rows-1)/2.0
        
+       else if (grid .eq. 'M200') then     ! NISAR 200 m grid (= M01 / 5)
+                                           ! JPL D-107677 Rev C, Sec. 3.7
+          map_scale_m = 200.179004669912   ! nominal cell size in meters
+          cols = 173520
+          rows = 73080
+          r0 = (cols-1)/2.0
+          s0 = (rows-1)/2.0
+
        else
          
           print *,'easeV2_convert: unknown resolution: ',grid

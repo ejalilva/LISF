@@ -730,6 +730,8 @@ CONTAINS
        proj%grid_type = 'M36'
     elseif(proj%stdlon.eq.5) then 
        proj%grid_type = 'M09'
+    elseif(proj%stdlon.eq.6) then 
+       proj%grid_type = 'M200'   ! NISAR 200 m
     endif
   END SUBROUTINE set_easev2
 
