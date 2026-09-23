@@ -363,6 +363,8 @@ module LIS_pluginIndices
         "SMAP(NRT) soil moisture"
    character*50, public,  parameter :: LIS_WSFsmobsId            = &
         "WSF soil moisture"
+   character*50, public,  parameter :: LIS_NISARsmobsId          = &
+        "NISAR soil moisture"
    character*50, public,  parameter :: LIS_ASOsweobsId           = &
         "ASO SWE"
    character*50, public,  parameter :: LIS_synwlId             = &
