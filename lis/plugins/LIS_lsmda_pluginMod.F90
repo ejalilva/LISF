@@ -495,6 +495,10 @@ subroutine LIS_lsmda_plugin
    external NoahMP401_scale_soilm
    external NoahMP401_descale_soilm
    external NoahMP401_updatesoilm
+! NoahMP.4.0.1 layer-1 soil moisture DA (NISAR; HydroGlobe rules)
+   external NoahMP401_getsoilm_l1
+   external NoahMP401_setsoilm_l1
+   external NoahMP401_updatesoilm_l1
 
    external NoahMP401_getsnowvars
    external NoahMP401_setsnowvars
@@ -2891,13 +2895,14 @@ subroutine LIS_lsmda_plugin
    call registerlsmdaupdatestate(trim(LIS_noahmp401Id)//"+"//&
         trim(LIS_WSFsmobsId )//char(0),NoahMP401_updatesoilm)
 
-! Noah-MP.4.0.1 NISAR soil moisture
+! Noah-MP.4.0.1 NISAR soil moisture: layer 1 only in the state,
+! HydroGlobe-branch update rules (NoahMP401_setsoilm_l1)
    call registerlsmdainit(trim(LIS_noahmp401Id)//"+"//&
         trim(LIS_NISARsmobsId)//char(0),NoahMP401_dasoilm_init)
    call registerlsmdagetstatevar(trim(LIS_noahmp401Id)//"+"//&
-        trim(LIS_NISARsmobsId)//char(0),NoahMP401_getsoilm)
+        trim(LIS_NISARsmobsId)//char(0),NoahMP401_getsoilm_l1)
    call registerlsmdasetstatevar(trim(LIS_noahmp401Id)//"+"//&
-        trim(LIS_NISARsmobsId)//char(0),NoahMP401_setsoilm)
+        trim(LIS_NISARsmobsId)//char(0),NoahMP401_setsoilm_l1)
    call registerlsmdagetobspred(trim(LIS_noahmp401Id)//"+"//&
         trim(LIS_NISARsmobsId)//char(0),NoahMP401_getsmpred)
    call registerlsmdaqcstate(trim(LIS_noahmp401Id)//"+"//&
@@ -2909,7 +2914,7 @@ subroutine LIS_lsmda_plugin
    call registerlsmdadescalestatevar(trim(LIS_noahmp401Id)//"+"//&
         trim(LIS_NISARsmobsId)//char(0),NoahMP401_descale_soilm)
    call registerlsmdaupdatestate(trim(LIS_noahmp401Id)//"+"//&
-        trim(LIS_NISARsmobsId)//char(0),NoahMP401_updatesoilm)
+        trim(LIS_NISARsmobsId)//char(0),NoahMP401_updatesoilm_l1)
 
 ! LIS_THySMId
    call registerlsmdainit(trim(LIS_noahmp401Id)//"+"//&
